@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Input from '../../components/Inputs/Input';
 import { validateEmail } from '../../utils/helper';
+import ProfilePhotoSelector from '../../components/Inputs/ProfilePhotoSelector';
 
 const SignUp = ({ setCurrentPage }) => {
   const [profilePicture, setProfilePicture] = useState(null);
@@ -51,6 +52,10 @@ const SignUp = ({ setCurrentPage }) => {
       <p className='text-lg text-slate-700 mt-[5px] mb-6'> Join us today by entering your details below.</p>
 
       <form onSubmit={handleSignUp}>
+
+        <ProfilePhotoSelector image ={profilePicture} setImage={setProfilePicture} />
+
+
         <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
           <Input 
            value={fullName}
