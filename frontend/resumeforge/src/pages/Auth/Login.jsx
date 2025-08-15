@@ -1,77 +1,78 @@
-import React, { useState } from 'react'
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Input from '../../components/Inputs/Input';
 import { validateEmail } from '../../utils/helper';
 
-const Login = ({setCurrentPage}) => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+const Login = ({ setCurrentPage }) => {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
 
-  const navigate =useNavigate();
+  const navigate = useNavigate();
 
-  // Handle login form submittion
-  const handleLogin =async (e) => {
+  // Handle login form submission
+  const handleLogin = async (e) => {
     e.preventDefault();
 
     if (!validateEmail(email)) {
-      setError("Please enter a valid email address.");
+      setError('Please enter a valid email address.');
       return;
     }
 
     if (!password) {
-      setError("Please enter the password.");
+      setError('Please enter the password.');
       return;
     }
 
-    setError("");
+    setError('');
 
-    //login API call
+    // login API call
     try {
-      
-    } catch (error) {
-      
-    }
+    } catch (error) {}
   };
+
   return (
-    <div className='w-[900vw] md:w-[33vw] p-7 flex flex-col justify-center'>
-      <h3 className='text-lg font-semibold text-black'>Welcome Back</h3>
-      <p className='text-xs text-slate-700 mt-[5px] mb-6'>PLease enter your details to the log in</p>
+    <div className="w-[90vw] md:w-[33vw] p-7 flex flex-col justify-center">
+      <h3 className="text-3xl font-semibold text-black">Welcome Back</h3>
+      <p className="text-lg text-slate-700 mt-[5px] mb-6">Please enter your details to log in</p>
 
       <form onSubmit={handleLogin}>
-
-        <Input 
-        value={email}
-        onChange={({ target }) => setEmail(target.value)}
-        label ='Email Address'
-        placeholder = "Jhon@example.com"
-        type= 'text' 
+        <Input
+          value={email}
+          onChange={({ target }) => setEmail(target.value)}
+          label="Email Address"
+          placeholder="john@example.com"
+          type="text"
         />
 
-        <Input 
-        value={password}
-        onChange={({ target }) => setPassword(target.value)}
-        label ='Password'
-        placeholder = "Min 8 charcters"
-        type= 'password' 
+        <Input
+          value={password}
+          onChange={({ target }) => setPassword(target.value)}
+          label="Password"
+          placeholder="Min 8 characters"
+          type="password"
         />
-    
-        {error && <p className='text-red-500 text-xs pb-2.5'>{error}</p>}
 
-        <button type='submit' className='btn-primary'>LOGIN</button>
+        {error && <p className="text-red-500 text-xs pb-2.5">{error}</p>}
 
-        <p className='text-[13px] text-slate-800 mt-3'> Don't have an account?{" "}
+        <button type="submit" className="w-full text-sm font-medium text-white bg-black shadow-lg shadow-purple-600/5 p-[10px] rounded-md my-1 hover:shadow-xl cursor-pointer">
+          LOGIN
+        </button>
+
+        <p className="text-[13px] text-slate-800 mt-3">
+          Don't have an account?{' '}
           <button
-          className='font-medium text-primary underline cursor-pointer'
-          onClick={() =>{
-            setCurrentPage("signup");
-          }}>
+            className="font-medium text-primary underline cursor-pointer"
+            onClick={() => {
+              setCurrentPage('signup');
+            }}
+          >
             SignUp
           </button>
         </p>
       </form>
     </div>
-  )
-}
+  );
+};
 
-export default Login
+export default Login;
