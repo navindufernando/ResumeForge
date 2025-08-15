@@ -11,7 +11,7 @@ router.post("/register", registerUser); // register a new user
 router.post("/login", loginUser); // login an existing user
 router.get("/profile", protect, getUserProfile); // get user profile, protected route
 
-router.post("upload-image",upload.single("image"), (req, res) => {
+router.post("/upload-image",upload.single("image"), (req, res) => {
     if (!req.file) {
         return res.status(400).json({ message: "No file uploaded" });
     }
