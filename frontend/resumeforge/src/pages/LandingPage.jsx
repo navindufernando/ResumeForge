@@ -1,16 +1,25 @@
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Login from './Auth/Login'
 import SignUp from './Auth/SignUp'
 import Model from '../components/Model'
+import { UserContext } from '../context/userContext'
+import ProfileInfoCard from '../components/Cards/ProfileInfoCard'
 
 const LandingPage = () => {
+  const {user} = useContext(UserContext)
   const navigate = useNavigate()
 
   const [openAuthModel, setOpenAuthModel] =useState(true)
   const [currentPage, setCurrentPage] = useState('login')
 
-  const handleCTA = () => {};
+  const handleCTA = () => {
+    if (!user) {
+      setOpenAuthModel(true)
+    } else {
+      navigate('/dashboard')
+    }
+  };
   return (
     <div className='w-full min-h-full bg-gradient-to-br from-slate-50 via-white to-blue-50'>
       <div className='container mx-auto px-4 py-6'>
@@ -25,11 +34,14 @@ const LandingPage = () => {
             </div>
           </div>
           <nav className='hidden md:flex items-center space-x-8'>
-            <button 
+            {user ? (
+              <ProfileInfoCard/>
+             ):(
+             <button 
             className='bg-gradient-to-r from-gray-800 to-blue-900 text-white px-6 py-2.5 rounded-xl font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300' 
             onClick={() => setOpenAuthModel(true)}>
               SignUp/LogIn
-            </button>
+            </button>)}
           </nav>
         </header>
 
