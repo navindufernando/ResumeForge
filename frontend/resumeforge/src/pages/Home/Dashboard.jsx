@@ -31,7 +31,7 @@ const Dashboard = () => {
     <DasboardLayout>
       <div className='grid grid-cols-1 md:grid-cols-5 gap-5 md:gap-7 pt-1 pb-6 px-4 md:px-0'>
         <div
-        className='h-[300px] flex flex-col gap-5 items-center justify-center bg-white rounded-lg boder border-purple-100 hover:border-purple-300 shadow-md cursor-pointer  hover:shadow-lg transition-all duration-300 ease-in-out'
+        className='h-[300px] flex flex-col gap-5 items-center justify-center bg-white rounded-lg overflow-hidden border border-purple-100 hover:border-purple-300 shadow-md hover:shadow-lg cursor-pointer transition-all duration-300 ease-in-out'
         onClick={() => setOpenCreateModal(true)}
         >
           <div className='w-12 h-12 rounded-2xl bg-purple-100 flex items-center justify-center'>
