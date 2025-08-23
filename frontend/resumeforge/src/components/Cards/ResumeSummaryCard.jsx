@@ -1,8 +1,47 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
+import { getLightColorFromImage } from '../../utils/helper';
 
 const ResumeSummaryCard = ({imgUrl,title,lastUpdated,onSelect  }) => {
+
+    const [bgColor, setBgColor] = useState('#ffffff'); 
+
+    useEffect(() => {
+        if(imgUrl) {
+            getLightColorFromImage(imgUrl)
+            .then((color) => {
+                setBgColor(color);
+            })
+            .catch(() => {
+                setBgColor("#ffffff");
+            });
+        }
+    },[imgUrl])
+
   return (
-    <div>ResumeSummaryCard</div>
+    <div 
+    className='h-[300px] flex flex-col gap-5 items-center justify-between bg-white rounded-lg overflow-hidden border border-purple-100 hover:border-purple-300 shadow-md hover:shadow-lg cursor-pointer transition-all duration-300 ease-in-out'
+    style={ { backgroundColor: bgColor } }
+    onClick = {onSelect}
+    >
+        <div className='p-4'>
+            {imgUrl ? (
+                <img
+                    src={imgUrl}
+                    alt=""
+                    className='w-[100%] h-[200px] rounded'
+                />
+            ) : (
+                <div></div>
+            )}
+        </div>
+
+        <div className='w-full bg-white px-4 py-3'>
+            <h5 className='text-sm font-medium truncate overflow-hidden whitespace-nowrap'>{title}</h5>
+            <p className='text-xs font-medium text-gray-500 mt-0.5'>
+                Last Updated: {lastUpdated}
+            </p>
+        </div>
+    </div>
   )
 }
 
