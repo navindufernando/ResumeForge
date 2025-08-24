@@ -54,8 +54,11 @@
          hover:bg-purple-400 hover:text-white hover:shadow-purple-400/40 transition-colors duration-300 ease-in-out cursor-pointer;
 }
 
-btn-small {
-  @apply flex items-center gap-2 text-[13px] font-semibold text-white bg-linear-to-r from-purple-500/85 to-purple-700 px-5 py-1.5 rounded cursor-pointer;
+.btn-small {
+  @apply flex items-center justify-center gap-2 text-[13px] font-semibold text-white 
+         bg-gradient-to-r from-purple-500/85 to-purple-700 
+         px-5 py-1.5 rounded cursor-pointer transition-all duration-300 ease-in-out 
+         hover:opacity-90 hover:scale-105;
 }
 
 .btn-small-light{
