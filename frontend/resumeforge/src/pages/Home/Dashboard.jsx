@@ -6,6 +6,8 @@ import DasboardLayout from '../../components/layouts/DasboardLayout';
 import { LuCirclePlus } from 'react-icons/lu';
 import moment from 'moment';
 import ResumeSummaryCard from '../../components/Cards/ResumeSummaryCard';
+import CreateResumeForm from './CreateResumeForm';
+import Model from '../../components/Model';
 
 const Dashboard = () => {
 
@@ -56,6 +58,18 @@ const Dashboard = () => {
           />
         ))}
       </div>
+
+      <Model
+        isOpen = {openCreateModal}
+        onClose = {() => {
+          setOpenCreateModal(false)
+        }}
+        hideHeader
+        >
+          <div>
+            <CreateResumeForm/>
+          </div>
+        </Model>
     </DasboardLayout>
   )
 };
