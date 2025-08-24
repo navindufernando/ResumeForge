@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import {useNavigate, useParams} from 'react-router-dom'
 import {
   LuArrowLeft,
+  LuArrowRight,
   LuCircleAlert,
   LuDownload,
   LuPalette,
@@ -14,6 +15,7 @@ import TitleInput from '../../components/Inputs/TitleInput'
 import { useReactToPrint } from 'react-to-print'
 import axiosInstance from '../../utils/axiosInstance'
 import { API_URL } from '../../utils/apiPaths'
+import StepProgress from '../../components/StepProgress'
 
 const EditResume = () => {
   const { resumeId } = useParams()
@@ -195,6 +197,86 @@ const EditResume = () => {
               }))
             }
           />
+
+          <div className='flex items-center gap-4'>
+            <button
+              className='btn-small-light'
+              onClick={() => setOpenThemeSelector(true)}
+            >
+              <LuPalette className='text-[16px]' />
+              <span className='hidden md:block'>Change Theme</span>
+            </button>
+
+            <button className='btn-small-light' onClick={handleDeleteResume}>
+              <LuTrash2 className='text-[16px]' />
+              <span className='hidden md:block'>Delete Resume</span> 
+            </button>
+
+            <button 
+              className='btn-small-light' 
+              onClick={() => setOpenPreviewModal(true)}
+            >
+                <LuDownload className='text-[16px]' />
+                <span className='hidden md:block'>Preview & Download Resume</span>
+            </button>
+          </div>
+        </div>
+
+        <div className='grid grid-cols-1 md:grid-cols-2 gap-5'>
+          <div className='bg-white rounded-lg border border-purple-100 overflow-hidden'>
+
+            <StepProgress progress={0} />
+            {renderForm()}
+
+            <div className='mx-5'>
+              {errorMsg && (
+                <div className='flex items-center gap-2 text-[11px] font-medium text-amber-600 bg-amber-100 px-2 py-0.5 my-1 rounded'>
+                  <LuCircleAlert className='text-md' />{errorMsg}
+                </div>
+              )}
+
+              <div className='flex items-center justify-between gap-3 mt-3 mb-5'>
+                <button 
+                  className='btn-small-light' 
+                  onClick={goToPreviousPage}
+                  disabled={isLoading}
+                >
+                  <LuArrowLeft className='text-[16px]' />
+                  Back
+                </button>
+
+                <button 
+                  className='btn-small-light' 
+                  onClick={uploadResumeImage}
+                  disabled={isLoading}
+                >
+                  <LuSave className='text-[16px]' />
+                  {isLoading ? "Updating..." : "Save & Exit"}
+                </button>
+
+                <button
+                className='btn-small'
+                onClick={validateAndNext}
+                disabled={isLoading}
+                >
+                  {currentPage === "additional-info" && (
+                  <LuDownload className='text-[16px]' />
+                  )}
+
+                  {currentPage === "additional-info" 
+                  ? "Preview & Download Resume" 
+                  : "Next"}
+                  {currentPage === "additional-info" && (
+                    <LuArrowLeft className='text-[16px] rotate-180'/>
+                  )}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div ref={resumeRef} className='h-[100vh]'>
+            {/* Resume Template */}
+          </div>
         </div>
       </div>
     </DasboardLayout>
