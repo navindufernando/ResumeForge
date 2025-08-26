@@ -16,6 +16,7 @@ import { useReactToPrint } from 'react-to-print'
 import axiosInstance from '../../utils/axiosInstance'
 import { API_URL } from '../../utils/apiPaths'
 import StepProgress from '../../components/StepProgress'
+import ProfileInfoForm from './Forms/ProfileInfoForm'
 
 const EditResume = () => {
   const { resumeId } = useParams()
@@ -113,10 +114,34 @@ const EditResume = () => {
   // Function to navigate to previous page
   const goToPreviousPage = () => {};
 
-  const renderForm = () => {};
+  const renderForm = () => {
+    switch (currentPage) {
+      case "profile-info":
+        return (
+          <ProfileInfoForm 
+            profileData ={resumeData?.profileInfo}
+            updateSection ={(key, value) => {
+              updateSection("profileInfo", key, value);
+            }}
+            onNext = {validateAndNext}
+          />
+        );
+
+        default:
+          return null
+    }
+  };
 
   //Update simple nested objects
-  const updateSection = (section, key, value) => {};
+  const updateSection = (section, key, value) => {
+    setResumeData((prev) => ({
+      ...prev,
+      [section]: {
+        ...prev[section],
+        [key]: value,
+      },
+    }));  
+  };
 
   // Update nested objects with arrays
   const updateArrayItem = (section, index, key, value) => {};
