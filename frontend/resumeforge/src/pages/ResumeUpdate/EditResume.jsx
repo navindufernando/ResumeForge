@@ -17,6 +17,7 @@ import axiosInstance from '../../utils/axiosInstance'
 import { API_URL } from '../../utils/apiPaths'
 import StepProgress from '../../components/StepProgress'
 import ProfileInfoForm from './Forms/ProfileInfoForm'
+import ContactInfoForm from './Forms/ContactInfoForm'
 
 const EditResume = () => {
   const { resumeId } = useParams()
@@ -31,7 +32,7 @@ const EditResume = () => {
 
   const [openPreviesModal, setOpenPreviewModal] = useState(false);
 
-  const [currentPage, setCurrentPage] = useState("profile-info");
+  const [currentPage, setCurrentPage] = useState("contact-info");
   const [progress, setProgress] = useState(0);
   const [resumeData, setResumeData] = useState({
     title: "",
@@ -114,7 +115,7 @@ const EditResume = () => {
   // Function to navigate to previous page
   const goToPreviousPage = () => {};
 
-  const renderForm = () => {
+  const renderForm = () => { 
     switch (currentPage) {
       case "profile-info":
         return (
@@ -126,6 +127,16 @@ const EditResume = () => {
             onNext = {validateAndNext}
           />
         );
+
+        case "contact-info":
+          return(
+            <ContactInfoForm
+              contactInfo={resumeData?.contactInfo}
+              updateSection={(key, value) => {
+                updateSection("contactInfo", key, value);
+              }}
+            />
+          )
 
         default:
           return null
