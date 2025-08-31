@@ -3,7 +3,7 @@ import React from 'react'
 import ProfilePhotoSelector from '../../../components/Inputs/ProfilePhotoSelector';
 import Input from  '../../../components/Inputs/Input';
 
-const ProfileInfoForm = ({profileData, updateSection,  onNext}) => {
+const ProfileInfoForm = ({profileData, updateSection}) => {
   return (
     <div className="px-6 py-6 bg-white rounded-2xl shadow-sm border border-gray-100">
       <h2 className="text-xl font-semibold text-gray-900 mb-6">Personal Information</h2>
