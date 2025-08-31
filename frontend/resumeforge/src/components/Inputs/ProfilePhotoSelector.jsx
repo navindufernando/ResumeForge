@@ -1,77 +1,77 @@
-import React, { useRef, useState } from 'react'
-import {LuUser, LuUpload, LuTrash} from "react-icons/lu";
+import React, { useRef, useState } from 'react';
+import { LuUser, LuUpload, LuTrash } from 'react-icons/lu';
 
-const ProfilePhotoSelector = ({image, setImage, preview, setPreview}) => {
-    const inputRef = useRef(null);
-    const [previewUrl, setPreviewUrl] = useState(null);
+const ProfilePhotoSelector = ({ image, setImage, preview, setPreview }) => {
+  const inputRef = useRef(null);
+  const [previewUrl, setPreviewUrl] = useState(preview || null);
 
-    const handleImageChange = (e) => {
-        const file = e.target.files[0];
-        if (file) {
-            //Update the image states
-            setImage(file);
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setImage(file);
+      const newPreviewUrl = URL.createObjectURL(file);
+      setPreviewUrl(newPreviewUrl);
+      if (setPreview) {
+        setPreview(newPreviewUrl);
+      }
+    }
+  };
 
-            //Generate the preview url from the file
-            const preview = URL.createObjectURL(file);
-            if (setPreview) {
-                setPreview(preview);
-            }
-            setPreviewUrl(preview);
-        }
-    };
+  const handleRemoveImage = () => {
+    setImage(null);
+    setPreviewUrl(null);
+    if (setPreview) {
+      setPreview(null);
+    }
+    if (inputRef.current) {
+      inputRef.current.value = ''; // Clear the file input
+    }
+  };
 
-    const handleRemoveImage = () => {
-        setImage(null);
-        setPreviewUrl(null);
+  const onChooseFile = () => {
+    inputRef.current.click();
+  };
 
-        if (setPreview) {
-            setPreview(null);
-        }
-    };
-
-    const onChooseFile = () => {
-        inputRef.current.click();
-    };
   return (
-    <div className='flex justify-center mb-6'>
-        <input 
+    <div className="flex justify-center mb-6">
+      <input
         type="file"
-        accept='image/*'
+        accept="image/*"
         ref={inputRef}
         onChange={handleImageChange}
-        className='hidden'
-         />
-
-         {!image ?(
-            <div className='w-20 h-20 flex items-center justify-center bg-purple-50 rounded-full relative cursor-pointer'>
-                <LuUser className='text-4xl text-purple-500' />
-
-                <button
-                type='button'
-                className='w-8 h-8 flex items-center justify-center bg-purple-500 text-white rounded-full absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 hover:bg-purple-600 transition-colors'
-                onClick={onChooseFile}
-                >
-                    <LuUpload/>
-                </button>
-            </div>
-         ) :(
-            <div className=''>
-                <img 
-                src={preview ||previewUrl} 
-                alt="profile photo"
-                className='w-20 h-20 rounded-full object-cover'
-                 />
-
-                 <button type='button'
-                 className='w-8 h-8 flex items-center justify-center bg-red-500 text-white rounded-full absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 hover:bg-red-600 transition-colors'
-                 onClick={handleRemoveImage}
-                 >
-                    <LuTrash/>
-                 </button>
-            </div>
-         )}
+        className="hidden"
+      />
+      <div className="relative w-20 h-20">
+        {!image && !previewUrl ? (
+          <div className="w-20 h-20 flex items-center justify-center bg-gray-100 rounded-full cursor-pointer hover:bg-gray-200 transition-colors">
+            <LuUser className="text-4xl text-gray-500" />
+            <button
+              type="button"
+              className="absolute bottom-0 right-0 w-8 h-8 flex items-center justify-center bg-gradient-to-r from-purple-300 to-purple-400 text-white rounded-full translate-x-1/2 translate-y-1/2 hover:bg-purple-500 transition-colors"
+              onClick={onChooseFile}
+            >
+              <LuUpload size={16} />
+            </button>
+          </div>
+        ) : (
+          <div className="relative w-20 h-20">
+            <img
+              src={previewUrl || preview}
+              alt="Profile photo"
+              className="w-20 h-20 rounded-full object-cover border border-gray-200"
+            />
+            <button
+              type="button"
+              className="absolute bottom-0 right-0 w-8 h-8 flex items-center justify-center bg-red-500 text-white rounded-full translate-x-1/2 translate-y-1/2 hover:bg-red-600 transition-colors"
+              onClick={handleRemoveImage}
+            >
+              <LuTrash size={16} />
+            </button>
+          </div>
+        )}
+      </div>
     </div>
-  )
-}
+  );
+};
 
-export default ProfilePhotoSelector
+export default ProfilePhotoSelector;
