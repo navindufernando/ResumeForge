@@ -19,6 +19,7 @@ import StepProgress from '../../components/StepProgress'
 import ProfileInfoForm from './Forms/ProfileInfoForm'
 import ContactInfoForm from './Forms/ContactInfoForm'
 import WorkExperienceForm from './Forms/WorkExperienceForm'
+import EducationDetailForm from './Forms/EducationDetailForm'
 
 const EditResume = () => {
   const { resumeId } = useParams()
@@ -152,6 +153,21 @@ const EditResume = () => {
                 }
               />
             );
+
+
+            case "education -info":
+              return (
+                <EducationDetailForm
+                  educationInfo={resumeData?.education}
+                  updateArrayItem = {(index, key, value) => {
+                    updateArrayItem("education", index, key, value);
+                  }}
+                  addArrayItem = {(newItem) => addArrayItem("education", newItem) }
+                  removeArrayItem = {(index) =>
+                    removeArrayItem("education", index)
+                  }
+                />
+              );
 
         default:
           return null
