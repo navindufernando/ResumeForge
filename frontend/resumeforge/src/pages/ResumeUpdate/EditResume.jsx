@@ -34,7 +34,7 @@ const EditResume = () => {
 
   const [openPreviesModal, setOpenPreviewModal] = useState(false);
 
-  const [currentPage, setCurrentPage] = useState("work-experience");
+  const [currentPage, setCurrentPage] = useState("education -info");
   const [progress, setProgress] = useState(0);
   const [resumeData, setResumeData] = useState({
     title: "",
