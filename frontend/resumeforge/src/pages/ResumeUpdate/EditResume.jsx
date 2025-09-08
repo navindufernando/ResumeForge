@@ -16,6 +16,11 @@ import { useReactToPrint } from 'react-to-print'
 import axiosInstance from '../../utils/axiosInstance'
 import { API_URL } from '../../utils/apiPaths'
 import StepProgress from '../../components/StepProgress'
+import ProfileInfoForm from './Forms/ProfileInfoForm'
+import ContactInfoForm from './Forms/ContactInfoForm'
+import WorkExperienceForm from './Forms/WorkExperienceForm'
+import EducationDetailForm from './Forms/EducationDetailForm'
+import SkillsInfoForm from './Forms/SkillsInfoForm'
 
 const EditResume = () => {
   const { resumeId } = useParams()
@@ -30,7 +35,7 @@ const EditResume = () => {
 
   const [openPreviesModal, setOpenPreviewModal] = useState(false);
 
-  const [currentPage, setCurrentPage] = useState("profile-info");
+  const [currentPage, setCurrentPage] = useState("skills");
   const [progress, setProgress] = useState(0);
   const [resumeData, setResumeData] = useState({
     title: "",
@@ -113,19 +118,127 @@ const EditResume = () => {
   // Function to navigate to previous page
   const goToPreviousPage = () => {};
 
-  const renderForm = () => {};
+  const renderForm = () => { 
+    switch (currentPage) {
+      case "profile-info":
+        return (
+          <ProfileInfoForm 
+            profileData ={resumeData?.profileInfo}
+            updateSection ={(key, value) => {
+              updateSection("profileInfo", key, value);
+            }}
+            onNext = {validateAndNext}
+          />
+        );
+
+        case "contact-info":
+          return(
+            <ContactInfoForm
+              contactInfo={resumeData?.contactInfo}
+              updateSection={(key, value) => {
+                updateSection("contactInfo", key, value);
+              }}
+            />
+          );
+
+          case "work-experience":
+            return (
+              <WorkExperienceForm
+                workExperience={resumeData?.workExperience}
+                updateArrayItem = {(index, key, value) => {
+                  updateArrayItem("workExperience", index, key, value);
+                }}
+                addArrayItem = {(newItem) => addArrayItem("workExperience", newItem) }
+                removeArrayItem = {(index) => 
+                  removeArrayItem("workExperience", index)
+                }
+              />
+            );
+
+
+            case "education -info":
+              return (
+                <EducationDetailForm
+                  educationInfo={resumeData?.education}
+                  updateArrayItem = {(index, key, value) => {
+                    updateArrayItem("education", index, key, value);
+                  }}
+                  addArrayItem = {(newItem) => addArrayItem("education", newItem) }
+                  removeArrayItem = {(index) =>
+                    removeArrayItem("education", index)
+                  }
+                />
+              );
+
+              case "skills":
+                return (
+                  < SkillsInfoForm
+                    skillsInfo={resumeData?.skills}
+                    updateArrayItem = {(index, key, value) => {
+                      updateArrayItem("skills", index, key, value);
+                    }}
+                    addArrayItem = {(newItem) => addArrayItem("skills", newItem) }
+                    removeArrayItem = {(index) =>
+                      removeArrayItem("skills", index)
+                    }
+                  />
+                )
+
+        default:
+          return null
+    }
+  };
 
   //Update simple nested objects
-  const updateSection = (section, key, value) => {};
+  const updateSection = (section, key, value) => {
+    setResumeData((prev) => ({
+      ...prev,
+      [section]: {
+        ...prev[section],
+        [key]: value,
+      },
+    }));  
+  };
 
   // Update nested objects with arrays
-  const updateArrayItem = (section, index, key, value) => {};
+  const updateArrayItem = (section, index, key, value) => {
+    setResumeData((prev) => {
+      const updatedArray = [...prev[section]];
+
+      if(key === null){
+        updatedArray[index] = value;
+      }else{
+        updatedArray[index] = {
+          ...updatedArray[index],
+          [key]: value,
+        };
+      }
+      return {
+        ...prev,
+        [section]: updatedArray,
+      };
+    });
+  };
 
   //Add item to array
-  const addArrayItem = (section, newItem) => {};
+  const addArrayItem = (section, newItem) => {
+    setResumeData((prev) => ({
+      ...prev,
+      [section]: [...prev[section], newItem],
+    }));
+  };
 
   // Remove item from array
-  const removeArrayItem = (section, index) => {};
+  const removeArrayItem = (section, index) => {
+    setResumeData((prev) => {
+      const updatedArray = [...prev[section]];
+      updatedArray.splice(index, 1);
+      return {
+        ...prev,
+        [section]: updatedArray,
+      };
+    });
+  };
 
   // fetch resume info by Id
   const fetchResumeDetailsById = async () => {
