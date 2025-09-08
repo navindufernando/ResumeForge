@@ -173,7 +173,7 @@ const EditResume = () => {
               case "skills":
                 return (
                   < SkillsInfoForm
-                    skills={resumeData?.skills}
+                    skillsInfo={resumeData?.skills}
                     updateArrayItem = {(index, key, value) => {
                       updateArrayItem("skills", index, key, value);
                     }}
