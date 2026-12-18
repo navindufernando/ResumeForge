@@ -20,22 +20,23 @@ const ResumeSchema = new mongoose.Schema(
         },
         profileInfo: { 
             profilePreviewUrl: String, 
-            fullname: String,
+            profileImg: String,
+            fullName: String,
             designation: String,
             summary: String, 
         },
         contactInfo: {
             email: String,
             phone: String,
-            location: String,
+            address: String,
             website: String,
             linkedin: String,
             github: String,
         },
         workExperience: [
             {
-                company: String,
-                role: String,
+                companyName: String,
+                designation: String,
                 startDate: String,
                 endDate: String,
                 description: String,
@@ -44,36 +45,38 @@ const ResumeSchema = new mongoose.Schema(
         education: [
             {
                 degree: String,
-                institution: String,
+                institutionName: String,
                 startDate: String,
                 endDate: String,
+                description: String,
             }
         ],
         skills: [
             {
-                name: String,
-                progress: Number,
+                skillName: String,
+                proficiency: String,
             }
         ],
         projects: [
             {
-                title: String,
+                projectName: String,
                 description: String,
+                technologies: String,
                 github: String,
                 liveDemo: String,
             }
         ],
         certifications: [
             {
-                title: String,
-                issuer: String,
-                year: String,
+                certificationName: String,
+                issuingOrganization: String,
+                issueDate: String,
             }
         ],
         languages: [
             {
-                name: String,
-                progress: Number,
+                languageName: String,
+                proficiency: String,
             }
         ],
         interests: [String],

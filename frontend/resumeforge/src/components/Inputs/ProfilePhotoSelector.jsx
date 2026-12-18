@@ -1,9 +1,13 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { LuUser, LuUpload, LuTrash } from 'react-icons/lu';
 
 const ProfilePhotoSelector = ({ image, setImage, preview, setPreview }) => {
   const inputRef = useRef(null);
   const [previewUrl, setPreviewUrl] = useState(preview || null);
+
+  useEffect(() => {
+    setPreviewUrl(preview || null);
+  }, [preview]);
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];

@@ -1,10 +1,11 @@
 import React, {useContext} from 'react'
-import { UserContext } from '../../context/userContext'
+import { UserContext } from '../../context/userContextValue'
 import Navbar from './Navbar'
 
 const DasboardLayout = ({activeMenu, children}) => {
 
-    const {user} = useContext(UserContext)
+    const {user, loading} = useContext(UserContext)
+    if (loading) return null
   return (
     <div>
         <Navbar activeMenu ={activeMenu}/>

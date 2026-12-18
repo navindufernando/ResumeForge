@@ -7,6 +7,7 @@ import { API_URL } from '../../utils/apiPaths';
 const CreateResumeForm = () => {
   const [title, setTitle] = useState('');
   const [error, setError] = useState(null);
+  const [isCreating, setIsCreating] = useState(false);
 
   const navigate = useNavigate();
 
@@ -14,7 +15,7 @@ const CreateResumeForm = () => {
   const handleCreateResume = async (e) => {
     e.preventDefault();
 
-    if (!title) {
+    if (!title.trim()) {
       setError('Title is required');
       return;
     }
@@ -24,8 +25,9 @@ const CreateResumeForm = () => {
 
     //crete resume API call
     try {
+      setIsCreating(true);
       const response = await axiosInstance.post(API_URL.RESUME.CREATE, {
-        title,
+        title: title.trim(),
       });
       if (response.data?._id) {
         navigate(`/resume/${response.data._id}`);
@@ -36,6 +38,8 @@ const CreateResumeForm = () => {
       }else {
         setError('Something went wrong, please try again later');
       }
+    } finally {
+      setIsCreating(false);
     }
   };
   return (
@@ -58,8 +62,9 @@ const CreateResumeForm = () => {
 
         <button
           type="submit"
-          className='btn-primary'>
-          Create Resume
+          className='btn-primary'
+          disabled={isCreating}>
+          {isCreating ? 'Creating...' : 'Create Resume'}
         </button>
       </form>
     </div>

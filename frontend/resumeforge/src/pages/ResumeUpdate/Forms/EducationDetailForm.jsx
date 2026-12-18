@@ -46,7 +46,7 @@ const EducationDetailForm = ({
               />
             </div>
 
-            {educationInfo.length > 1 && (
+            {            educationInfo.length > 1 && (
               <button
                 type="button"
                 className="mt-2 text-red-500 hover:text-red-700"

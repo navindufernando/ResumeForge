@@ -1,5 +1,5 @@
 import React, { useContext } from 'react'
-import { UserContext } from '../../context/userContext';
+import { UserContext } from '../../context/userContextValue';
 import { useNavigate } from 'react-router-dom';
 
 const ProfileInfoCard = () => {

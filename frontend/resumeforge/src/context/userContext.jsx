@@ -1,8 +1,7 @@
-import React, { createContext, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import axiosInstance from '../utils/axiosInstance';
 import { API_URL} from '../utils/apiPaths';
-
-export const UserContext = createContext();
+import { UserContext } from './userContextValue';
 
 const UserProvider = ({ children }) => {
 
@@ -31,7 +30,7 @@ const UserProvider = ({ children }) => {
         };
 
         fetchUser();
-    }, []);
+    }, [user]);
 
     const updateUser = (userData) => {
         setUser (userData);

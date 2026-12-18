@@ -3,14 +3,14 @@ import { useNavigate } from 'react-router-dom'
 import Login from './Auth/Login'
 import SignUp from './Auth/SignUp'
 import Model from '../components/Model'
-import { UserContext } from '../context/userContext'
+import { UserContext } from '../context/userContextValue'
 import ProfileInfoCard from '../components/Cards/ProfileInfoCard'
 
 const LandingPage = () => {
   const {user} = useContext(UserContext)
   const navigate = useNavigate()
 
-  const [openAuthModel, setOpenAuthModel] =useState(true)
+  const [openAuthModel, setOpenAuthModel] = useState(false)
   const [currentPage, setCurrentPage] = useState('login')
 
   const handleCTA = () => {

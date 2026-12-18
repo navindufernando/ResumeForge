@@ -1,0 +1,20 @@
+# Environment files and local secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+
+# Uploaded user files and runtime logs
+backend/uploads/*
+!backend/uploads/.gitkeep
+*.log
+npm-debug.log*
+
+# Local editor and operating system files
+.DS_Store
+.vscode/

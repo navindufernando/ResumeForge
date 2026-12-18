@@ -5,7 +5,7 @@ import { validateEmail } from '../../utils/helper';
 import ProfilePhotoSelector from '../../components/Inputs/ProfilePhotoSelector';
 import axiosInstance from '../../utils/axiosInstance';
 import { API_URL } from '../../utils/apiPaths';
-import { UserContext } from '../../context/userContext';
+import { UserContext } from '../../context/userContextValue';
 import uploadImage from '../../utils/uploadImage';
 
 const SignUp = ({ setCurrentPage }) => {
@@ -38,6 +38,10 @@ const SignUp = ({ setCurrentPage }) => {
 
     if (!password) {
       setError('Please enter the password.');
+      return;
+    }
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters.');
       return;
     }
 

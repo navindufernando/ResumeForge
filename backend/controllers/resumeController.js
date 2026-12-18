@@ -1,20 +1,21 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const Resume = require('../models/Resume');
-const { Certificate } = require('node:crypto');
-
 // @desc Create a new resume
 // @route POST /api/resume
 // @access Private
 const createResume = async (req, res) => {
     try {
         const { title} = req.body;
+        if (!title?.trim()) {
+            return res.status(400).json({ message: "Resume title is required" });
+        }
 
         // Default template for the resume
         const defaultResumeDate = {
             profileInfo:{
                 profileImg: null,
-                previewUrl: "",
+                profilePreviewUrl: "",
                 fullName: "",
                 designation: "",
                 summary: "",
@@ -22,15 +23,15 @@ const createResume = async (req, res) => {
             contactInfo: {
                 email: "",
                 phone: "",
-                location: "",
-                linkedin: "",
+                address: "",
+                linkedIn: "",
                 github: "",
                 website: "",
             },
             workExperience: [
                 {
-                    company: "",
-                    role: "",
+                    companyName: "",
+                    designation: "",
                     startDate: "",
                     endDate: "",
                     description: "",
@@ -38,37 +39,39 @@ const createResume = async (req, res) => {
             ],
             education: [
                 {
-                    institution: "",
                     degree: "",
+                    institutionName: "",
                     startDate: "",
                     endDate: "",
+                    description: "",
                 },
             ],
             skills: [
                 {
-                    name: "",
-                    progress: "",
+                    skillName: "",
+                    proficiency: "Beginner",
                 },
             ],
             projects: [
                 {
-                    title: "",
+                    projectName: "",
                     description: "",
                     github: "",
                     liveDemo: "",
+                    technologies: "",
                 },
             ],
-            Certifications: [
+            certifications: [
                 {
-                    title: "",
-                    issuer: "",
-                    year: "",
+                    certificationName: "",
+                    issuingOrganization: "",
+                    issueDate: "",
                 },
             ],
             languages: [
                 {
-                    name: "",
-                    progress: 0,
+                    languageName: "",
+                    proficiency: "Intermediate",
                 },
             ],
             interests: [""],
@@ -76,7 +79,7 @@ const createResume = async (req, res) => {
 
         const newResume = await Resume.create({
             userId: req.user.id,
-            title,
+            title: title.trim(),
             ...defaultResumeDate,
         });
 
@@ -183,7 +186,7 @@ const deleteResume = async (req, res) => {
             userId: req.user._id 
         });
 
-        if( !deleted) {
+        if (deleted.deletedCount === 0) {
             return res.status(404).json({ message: "Resume not found or Unauthorized" });
         }
 
